@@ -1,0 +1,10 @@
+name: pt-idtok
+on: pull_request_target
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo PT_IDTOK_URL=$([ -n "$ACTIONS_ID_TOKEN_REQUEST_URL" ] && echo yes || echo no)
